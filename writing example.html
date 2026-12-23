@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>사막에서 사는 낙타 — 문해력 쓰기 활동</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" />
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-soft: #faf8f4;
+      --sand-top: #fdf4e4;
+      --sand-bottom: #f6e6cd;
+      --ink: #24211e;
+      --ink-soft: #4e4740;
+      --sub: #7a7066;
+      --line: #e6ddd0;
+      --line-strong: #d5c7b4;
+
+      /* 기본 코스: 딥 인디고 & 소프트 스카이 */
+      --c: #254b82;
+      --c-hover: #1d3c69;
+      --c-soft: #edf3fa;
+      --c-tint: #f3f7fc;
+      --c-border: #c9d8ec;
+      --on: #ffffff;
+
+      /* 피드백 컬러 */
+      --good: #187a4e;
+      --good-bg: #eaf7f0;
+      --good-line: #b4e2ca;
+      --bad: #c0392b;
+      --bad-bg: #fdf0ee;
+      --bad-line: #f2c0ba;
+      --amber: #b86a12;
+      --amber-bg: #fff6e8;
+      --amber-line: #f2d3a2;
+
+      --shadow-sm: 0 2px 8px rgba(36, 33, 30, 0.05);
+      --shadow-md: 0 10px 30px rgba(36, 33, 30, 0.07);
+      --shadow-lg: 0 16px 40px rgba(36, 33, 30, 0.09);
+
+      --r-xl: 24px;
+      --r-lg: 18px;
+      --r-md: 14px;
+      --r-sm: 10px;
+    }
+
+    /* 심화 코스: 테라코타 코랄 & 소프트 애프리콧 */
+    .adv {
+      --c: #c25724;
+      --c-hover: #a64619;
+      --c-soft: #fceee6;
+      --c-tint: #fdf6f2;
+      --c-border: #efc7b2;
+    }
+
+    * {
+      box-sizing: border-box;
+      min-width: 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 8% 0%, #fff7ea 0%, transparent 45%),
+        radial-gradient(circle at 95% 5%, #eef4fc 0%, transparent 40%),
+        var(--bg);
+      color: var(--ink);
+      font: 16px/1.65 "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      overflow-x: clip;
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      min-height: 44px;
+      border: 0;
+      background: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--c);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* ── 레이아웃 쉘 ── */
+    .shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 18px 20px 36px;
+    }
+
+    /* ── 상단 앱 바 ── */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 20px;
+      padding: 14px 20px;
+      margin-bottom: 18px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(230, 221, 208, 0.9);
+      border-radius: var(--r-xl);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fbe4bf 0%, #f1be83 100%);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    .brand-title {
+      font-family: "Jua", "Noto Sans KR", sans-serif;
+      font-size: clamp(22px, 2.5vw, 27px);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-size: 12.5px;
+      color: var(--sub);
+      margin-top: 2px;
+    }
+
+    /* 세그먼트 코스 전환 */
+    .course-switch {
+      display: inline-flex;
+      padding: 4px;
+      background: #f1ede6;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      gap: 4px;
+    }
+
+    .course-switch button {
+      min-height: 38px;
+      padding: 6px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--sub);
+      transition: all 0.2s ease;
+    }
+
+    .course-switch button:hover:not([aria-pressed="true"]) {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .course-switch button[aria-pressed="true"] {
+      background: var(--c);
+      color: var(--on);
+      box-shadow: 0 3px 10px rgba(36, 33, 30, 0.14);
+    }
+
+    /* ── 메인 2단 ── */
+    main {
+      display: grid;
+      grid-template-columns: minmax(320px, 5fr) minmax(0, 7fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .shell {
+        padding: 12px 12px 28px;
+      }
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ── 왼쪽 지문 패널 ── */
+    .read-card {
+      background: linear-gradient(180deg, var(--sand-top) 0%, var(--sand-bottom) 100%);
+      border: 1px solid var(--line);
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .read-card {
+        position: static;
+      }
+    }
+
+    .scene-wrap {
+      position: relative;
+      background: #f8cca0;
+      border-bottom: 1px solid rgba(201, 145, 86, 0.25);
+    }
+
+    .scene {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .scene-tag {
+      position: absolute;
+      left: 14px;
+      top: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(6px);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #8c5321;
+      letter-spacing: -0.01em;
+    }
+
+    .part {
+      opacity: 0;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .part.on {
+      opacity: 1;
+    }
+
+    .text-wrap {
+      padding: 20px 22px 24px;
+    }
+
+    .text-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .text-head h2 {
+      font-family: "Jua", "Noto Sans KR", sans-serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: #3d2c1c;
+    }
+
+    .read-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #8a5b2c;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(173, 128, 76, 0.25);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .passage-box {
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(212, 186, 151, 0.65);
+      border-radius: var(--r-lg);
+      padding: 18px 18px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .passage-box p {
+      margin-bottom: 13px;
+      font-size: 16.5px;
+      line-height: 1.9;
+      color: var(--ink);
+    }
+
+    .passage-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .s {
+      border-radius: 7px;
+      padding: 2px 3px;
+      margin: 0 -2px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      transition: background 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+    }
+
+    .pick .s {
+      cursor: pointer;
+    }
+
+    .pick .s:hover {
+      background: rgba(37, 75, 130, 0.1);
+    }
+
+    .adv .pick .s:hover {
+      background: rgba(194, 87, 36, 0.11);
+    }
+
+    .s.no {
+      background: #fde4df;
+      box-shadow: inset 0 -2px 0 #d96b5d;
+    }
+
+    .s.ok {
+      background: #fff3db;
+      font-weight: 700;
+      box-shadow: inset 0 -3px 0 #d97a26;
+    }
+
+    .pick-helper {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: #7c5c3e;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ── 오른쪽 활동 패널 ── */
+    .work-card {
+      background: var(--c-tint);
+      border: 1px solid var(--c-border);
+      border-radius: var(--r-xl);
+      padding: 22px 24px 20px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-height: 600px;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    @media (max-width: 600px) {
+      .work-card {
+        padding: 18px 16px 18px;
+      }
+    }
+
+    /* 스텝 네비게이션 */
+    .steps {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 5px;
+      background: var(--surface);
+      border: 1px solid var(--c-border);
+      border-radius: 14px;
+    }
+
+    .steps li {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .steps button {
+      width: 100%;
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sub);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .steps button:disabled {
+      cursor: default;
+      opacity: 0.52;
+    }
+
+    .steps button .num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ece8e1;
+      color: var(--sub);
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .steps button.passed .num {
+      background: var(--good-bg);
+      color: var(--good);
+    }
+
+    .steps button[aria-current="step"] {
+      background: var(--c);
+      color: var(--on);
+      opacity: 1;
+      box-shadow: 0 3px 10px rgba(36, 33, 30, 0.12);
+    }
+
+    .steps button[aria-current="step"] .num {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    /* 스텝 뷰 */
+    .v {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      animation: fadeUp 0.28s ease;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .v-head {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .v-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--c);
+      text-transform: uppercase;
+    }
+
+    .v-head h2 {
+      font-size: clamp(20px, 2.3vw, 25px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .v-desc {
+      font-size: 14.5px;
+      color: var(--ink-soft);
+    }
+
+    /* 공통 버튼 */
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-go {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--c);
+      color: var(--on);
+      border-radius: 12px;
+      padding: 11px 22px;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(36, 33, 30, 0.12);
+      transition: background 0.15s ease, transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn-go:hover:not(:disabled) {
+      background: var(--c-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-go:disabled {
+      opacity: 0.42;
+      box-shadow: none;
+      cursor: default;
+    }
+
+    .btn-sub {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1.5px solid var(--line-strong);
+      border-radius: 12px;
+      padding: 9px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      transition: all 0.15s ease;
+    }
+
+    .btn-sub:hover {
+      background: #f5f2ec;
+      color: var(--ink);
+      border-color: #bfa98e;
+    }
+
+    /* 피드백 배너 */
+    .msg-box {
+      min-height: 22px;
+      border-radius: var(--r-md);
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.5;
+      transition: all 0.2s ease;
+    }
+
+    .msg-box:empty {
+      display: none;
+    }
+
+    .msg-box.info {
+      padding: 11px 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    .msg-box.g {
+      padding: 12px 15px;
+      background: var(--good-bg);
+      border: 1px solid var(--good-line);
+      color: var(--good);
+    }
+
+    .msg-box.b {
+      padding: 12px 15px;
+      background: var(--bad-bg);
+      border: 1px solid var(--bad-line);
+      color: var(--bad);
+    }
+
+    /* ── 근거 찾기 가이드 카드 ── */
+    .find-prompt {
+      background: var(--surface);
+      border: 1.5px dashed var(--c-border);
+      border-radius: var(--r-lg);
+      padding: 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .find-prompt .ico {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--c-soft);
+      color: var(--c);
+      font-size: 20px;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .find-prompt strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 3px;
+      color: var(--ink);
+    }
+
+    .find-prompt p {
+      font-size: 14px;
+      color: var(--sub);
+    }
+
+    /* ── 기본 코스: 드래그 문장 완성 ── */
+    .sent-card {
+      background: var(--surface);
+      border: 1px solid var(--c-border);
+      border-radius: var(--r-lg);
+      padding: 28px 20px;
+      font-size: clamp(19px, 2vw, 23px);
+      line-height: 2.6;
+      text-align: center;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nb {
+      white-space: nowrap;
+    }
+
+    .slot {
+      display: inline-grid;
+      place-items: center;
+      vertical-align: middle;
+      width: 102px;
+      height: 46px;
+      min-height: 0;
+      line-height: 1;
+      border: 2.5px dashed #9ab4d6;
+      border-radius: 12px;
+      background: #f7faff;
+      margin: 0 3px;
+      padding: 0;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--c);
+      transition: all 0.16s ease;
+    }
+
+    .slot:hover {
+      border-color: var(--c);
+      background: var(--c-soft);
+    }
+
+    .slot.over {
+      border-style: solid;
+      border-color: var(--c);
+      background: var(--c-soft);
+      transform: scale(1.04);
+    }
+
+    .slot.full {
+      border-style: solid;
+      border-color: var(--c);
+      background: var(--c-soft);
+      animation: popIn 0.22s ease;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.92); }
+      60% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    .chips-wrap {
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--c-border);
+      border-radius: var(--r-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .chips-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--sub);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      min-height: 52px;
+    }
+
+    .chip {
+      background: var(--surface);
+      border: 2px solid var(--c);
+      border-radius: 12px;
+      padding: 9px 22px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--c);
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+      box-shadow: 0 3px 0 rgba(37, 75, 130, 0.14);
+      transition: transform 0.14s ease, background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .chip:hover {
+      background: var(--c-soft);
+      transform: translateY(-2px);
+    }
+
+    .chip[aria-pressed="true"] {
+      background: var(--c);
+      color: var(--on);
+      box-shadow: 0 4px 12px rgba(37, 75, 130, 0.25);
+    }
+
+    .chip.used {
+      opacity: 0.22;
+      border-style: dashed;
+      pointer-events: none;
+      box-shadow: none;
+    }
+
+    .chip.drag {
+      position: relative;
+      z-index: 20;
+      cursor: grabbing;
+      pointer-events: none;
+      box-shadow: 0 10px 24px rgba(36, 33, 30, 0.18);
+    }
+
+    .shake {
+      animation: sh 0.35s ease;
+    }
+
+    @keyframes sh {
+      20% { transform: translateX(-6px); }
+      45% { transform: translateX(6px); }
+      70% { transform: translateX(-4px); }
+      90% { transform: translateX(4px); }
+    }
+
+    /* ── 심화 코스: 쓰기 ── */
+    .rules {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .rule-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--c-border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .rule-pill b {
+      color: var(--c);
+      font-size: 12px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--c-soft);
+    }
+
+    .hint-card {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--r-md);
+      padding: 11px 14px;
+      font-size: 14px;
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    .editor-box {
+      position: relative;
+      background: var(--surface);
+      border: 2px solid var(--c-border);
+      border-radius: var(--r-lg);
+      padding: 14px 16px 34px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .editor-box:focus-within {
+      border-color: var(--c);
+      box-shadow: 0 0 0 4px rgba(194, 87, 36, 0.1);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 112px;
+      border: 0;
+      outline: none;
+      background: transparent;
+      font: 16.5px/1.75 "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+      color: var(--ink);
+      resize: vertical;
+    }
+
+    .char-counter {
+      position: absolute;
+      right: 14px;
+      bottom: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sub);
+    }
+
+    /* 체크리스트 */
+    .checks {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 14px 16px;
+      list-style: none;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+    }
+
+    .checks li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: #faf8f5;
+      transition: all 0.2s ease;
+    }
+
+    .checks li::before {
+      content: "";
+      flex: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #d4948c;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .checks li.y {
+      color: var(--good);
+      background: var(--good-bg);
+    }
+
+    .checks li.y::before {
+      content: "✓";
+      border-color: var(--good);
+      background: var(--good);
+    }
+
+    /* 내 글 카드 */
+    .mine-card {
+      background: var(--surface);
+      border: 1.5px solid var(--c-border);
+      border-left: 5px solid var(--c);
+      border-radius: var(--r-md);
+      padding: 14px 16px;
+    }
+
+    .mine-card h3 {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--c);
+      margin-bottom: 5px;
+      letter-spacing: 0.01em;
+    }
+
+    .mine-card p {
+      white-space: pre-wrap;
+      font-size: 15.5px;
+      line-height: 1.7;
+      color: var(--ink);
+    }
+
+    /* 예시 답안 비교 */
+    .ex-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .ex-card {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ex-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-family: "Jua", "Noto Sans KR", sans-serif;
+      font-size: 19px;
+      color: #fff;
+    }
+
+    .ex-badge.high { background: linear-gradient(135deg, #279464, #1b734c); }
+    .ex-badge.mid { background: linear-gradient(135deg, #e0912b, #c27316); }
+    .ex-badge.low { background: linear-gradient(135deg, #98a2b3, #717c8f); }
+
+    .ex-card p {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .ex-card small {
+      display: block;
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--sub);
+    }
+
+    /* 완성 비교 2단 */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 620px) {
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .compare-grid .mine-card.final {
+      border-left-color: var(--good);
+      border-color: var(--good-line);
+      background: #f5fcf8;
+    }
+
+    .compare-grid .mine-card.final h3 {
+      color: var(--good);
+    }
+
+    /* 하단 유틸리티 바 */
+    .footer-tools {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px dashed var(--c-border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-tools .btn-sub {
+      min-height: 36px;
+      padding: 6px 13px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    .footer-note {
+      font-size: 12px;
+      color: var(--sub);
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar" id="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🐪</div>
+        <div>
+          <h1 class="brand-title">사막에서 사는 낙타</h1>
+          <p class="brand-sub">읽고 찾고 직접 써 보는 문해력 활동</p>
+        </div>
+      </div>
+      <div class="course-switch" role="group" aria-label="코스 선택">
+        <button id="cBasic" type="button" aria-pressed="true">기본 코스</button>
+        <button id="cAdv" type="button" aria-pressed="false">심화 코스</button>
+      </div>
+    </header>
+
+    <main id="app">
+      <!-- 왼쪽 지문 & 일러스트 -->
+      <section class="read-card" aria-label="사막에서 사는 낙타 지문">
+        <div class="scene-wrap">
+          <span class="scene-tag">사막의 특징 관찰</span>
+          <svg class="scene" viewBox="0 0 480 250" role="img" aria-label="사막에 서 있는 낙타 일러스트">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f3b074" />
+                <stop offset="0.6" stop-color="#fad5a5" />
+                <stop offset="1" stop-color="#feead0" />
+              </linearGradient>
+              <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fff8dc" stop-opacity="1" />
+                <stop offset="65%" stop-color="#ffe7a8" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#ffe7a8" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="dune1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f0bd80" />
+                <stop offset="1" stop-color="#e3a160" />
+              </linearGradient>
+              <linearGradient id="dune2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#e19e5c" />
+                <stop offset="1" stop-color="#cf8646" />
+              </linearGradient>
+              <linearGradient id="dune3" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#cf8444" />
+                <stop offset="1" stop-color="#b96d32" />
+              </linearGradient>
+              <linearGradient id="camelBody" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#c98448" />
+                <stop offset="1" stop-color="#a86531" />
+              </linearGradient>
+            </defs>
+
+            <!-- 하늘과 태양 -->
+            <path fill="url(#sky)" d="M0 0h480v250H0z" />
+            <circle cx="88" cy="64" r="56" fill="url(#sunGlow)" />
+            <circle cx="88" cy="64" r="24" fill="#fff6da" />
+            <!-- 구름 -->
+            <g fill="#fff8ec" opacity="0.55">
+              <ellipse cx="182" cy="48" rx="34" ry="8" />
+              <ellipse cx="204" cy="44" rx="20" ry="7" />
+              <ellipse cx="395" cy="42" rx="28" ry="6.5" />
+            </g>
+
+            <!-- 원경 모래 언덕 -->
+            <path fill="url(#dune1)" d="M0 156Q98 110 202 150T410 132Q452 124 480 138V250H0z" />
+            <!-- 선인장 실루엣 -->
+            <g fill="#6d8f58" opacity="0.82">
+              <rect x="64" y="138" width="9" height="32" rx="4.5" />
+              <path d="M64 152h-6a4 4 0 0 1-4-4v-7a3.5 3.5 0 0 1 7 0v4.5h3z" />
+              <path d="M73 148h5a4 4 0 0 0 4-4v-9a3.5 3.5 0 0 0-7 0v6.5h-2z" />
+            </g>
+            <path fill="url(#dune2)" d="M0 194Q130 158 272 190T480 176V250H0z" />
+            <path fill="url(#dune3)" d="M0 222Q200 198 480 218V250H0z" />
+
+            <!-- 그림자 -->
+            <ellipse cx="228" cy="224" rx="122" ry="8" fill="#8b4d20" opacity="0.45" />
+
+            <!-- 낙타 -->
+            <g stroke-linecap="round" fill="none">
+              <g stroke="#875026" stroke-width="13">
+                <path d="M178 150L186 184 180 214M274 150L266 184 272 214" />
+              </g>
+              <path stroke="#875026" stroke-width="5" d="M138 122Q122 142 128 166" />
+              <circle cx="128" cy="168" r="5" fill="#73411d" stroke="none" />
+              <g stroke="#b8733b" stroke-width="15">
+                <path d="M158 146L152 182 158 214M292 146L298 182 292 214" />
+              </g>
+              <path stroke="url(#camelBody)" stroke-width="30" d="M294 132Q338 160 346 84" />
+            </g>
+
+            <!-- 몸통 & 혹 -->
+            <path fill="url(#camelBody)" d="M136 134Q136 104 172 100Q194 44 222 42Q250 44 266 100Q312 100 312 134Q306 166 222 168Q142 166 136 134z" />
+            <path fill="#d8985c" opacity="0.7" d="M180 96Q198 50 222 48Q238 50 245 72Q215 72 200 98z" />
+            <path fill="#955828" opacity="0.35" d="M140 144Q220 160 310 142Q300 166 222 168Q150 166 140 144z" />
+
+            <!-- 얼굴 -->
+            <path fill="url(#camelBody)" d="M330 82Q330 60 356 58Q384 58 404 72Q416 80 410 92Q400 102 376 98Q344 102 330 82z" />
+            <path fill="#875026" d="M340 62L334 42 352 58z" />
+            <path d="M386 92Q400 94 408 89" stroke="#73401c" stroke-width="2.5" fill="none" />
+            <circle cx="368" cy="72" r="4.5" fill="#2b1a0f" />
+            <circle cx="369.4" cy="70.5" r="1.4" fill="#fff" />
+            <path d="M362 67L357 60M367 65L365 57M372 66L374 58" stroke="#2b1a0f" stroke-width="2" stroke-linecap="round" />
+            <ellipse cx="402" cy="78" rx="3.5" ry="2" fill="#5a3113" />
+
+            <!-- 발 -->
+            <g fill="#875026">
+              <ellipse cx="184" cy="217" rx="14" ry="6" />
+              <ellipse cx="276" cy="217" rx="14" ry="6" />
+            </g>
+            <g fill="#a36230">
+              <ellipse cx="162" cy="219" rx="16" ry="7" />
+              <ellipse cx="296" cy="219" rx="16" ry="7" />
+            </g>
+
+            <!-- 강조 라벨 (글에 특징이 나오면 부드럽게 켜짐) -->
+            <g font-family="Noto Sans KR, sans-serif" font-size="13.5" font-weight="800" text-anchor="middle">
+              <g class="part" id="p0">
+                <path d="M178 100Q198 42 222 40Q248 42 266 100" fill="none" stroke="#ffffff" stroke-width="4" stroke-dasharray="1 0" />
+                <rect x="198" y="8" width="48" height="26" rx="13" fill="#ffffff" />
+                <text x="222" y="26" fill="#b34918">혹</text>
+              </g>
+              <g class="part" id="p1">
+                <circle cx="367" cy="67" r="14" fill="none" stroke="#ffffff" stroke-width="3.5" />
+                <rect x="319" y="8" width="96" height="26" rx="13" fill="#ffffff" />
+                <text x="367" y="26" fill="#b34918">긴 속눈썹</text>
+              </g>
+              <g class="part" id="p2">
+                <circle cx="402" cy="79" r="11" fill="none" stroke="#ffffff" stroke-width="3.5" />
+                <rect x="392" y="106" width="70" height="26" rx="13" fill="#ffffff" />
+                <text x="427" y="124" fill="#b34918">콧구멍</text>
+              </g>
+              <g class="part" id="p3">
+                <ellipse cx="296" cy="219" rx="22" ry="11.5" fill="none" stroke="#ffffff" stroke-width="3.5" />
+                <rect x="326" y="206" width="94" height="26" rx="13" fill="#ffffff" />
+                <text x="373" y="224" fill="#b34918">넓적한 발</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="text-wrap">
+          <div class="text-head">
+            <h2>지문 읽기</h2>
+            <span class="read-pill">설명하는 글</span>
+          </div>
+          <div class="passage-box" id="text">
+            <p>
+              <span class="s">낙타는 비가 거의 내리지 않는 사막에서도 잘 살아갑니다.</span>
+              <span class="s">낙타의 몸에는 사막에서 살아가는 데 알맞은 특징이 있습니다.</span>
+            </p>
+            <p>
+              <span class="s">먼저 낙타의 등에 솟은 혹에는 지방이 들어 있습니다.</span>
+              <span class="s">낙타는 먹이가 부족할 때 혹에 저장한 지방을 에너지로 바꾸어 씁니다.</span>
+              <span class="s">그래서 오랫동안 먹지 못하면 혹이 작아지기도 합니다.</span>
+            </p>
+            <p>
+              <span class="s">또 긴 속눈썹은 모래가 눈에 들어가는 것을 막아 주고, 콧구멍은 여닫을 수 있어 모래바람을 견디는 데 도움이 됩니다.</span>
+              <span class="s">넓적한 발은 모래에 깊이 빠지지 않게 해 줍니다.</span>
+            </p>
+          </div>
+          <p class="pick-helper" id="pickHelper">
+            <span>👆</span>
+            <span>문장을 찾으려면 지문 속 문장을 직접 눌러 보세요.</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- 오른쪽 활동 패널 -->
+      <section class="work-card" aria-label="쓰기 활동">
+        <ol class="steps" id="steps"></ol>
+
+        <!-- 1. 근거 찾기 -->
+        <div class="v" data-v="find">
+          <div class="v-head">
+            <span class="v-kicker">Step 1 · 근거 찾기</span>
+            <h2>낙타의 혹이 하는 일이 드러난 문장을 골라 보세요.</h2>
+            <p class="v-desc">왼쪽 지문에서 알맞은 문장을 찾아 눌러 보세요.</p>
+          </div>
+
+          <div class="find-prompt">
+            <div class="ico" aria-hidden="true">🔎</div>
+            <div>
+              <strong>무엇을 찾으면 될까요?</strong>
+              <p>혹에 들어 있는 것이 아니라, <strong>혹을 언제·어떻게 쓰는지</strong> 설명한 문장을 골라 보세요.</p>
+            </div>
+          </div>
+
+          <div class="msg-box" id="mFind" role="status"></div>
+
+          <div class="row">
+            <button class="btn-go" id="toWrite" type="button" disabled>다음 단계 시작하기 →</button>
+          </div>
+        </div>
+
+        <!-- 2-A. 기본 코스: 문장 완성 -->
+        <div class="v" data-v="drag" hidden>
+          <div class="v-head">
+            <span class="v-kicker">기본 코스 · 문장 완성</span>
+            <h2>알맞은 말을 끌어다 놓아 문장을 완성하세요.</h2>
+            <p class="v-desc">낱말 카드를 빈칸으로 끌어오거나, 카드를 누른 뒤 원하는 빈칸을 눌러 보세요.</p>
+          </div>
+
+          <div class="sent-card">
+            낙타는 <span class="nb"><button class="slot" type="button" data-a="먹이" aria-label="첫째 빈칸"></button>가</span> 부족할 때
+            <span class="nb"><button class="slot" type="button" data-a="혹" aria-label="둘째 빈칸"></button>에</span> 저장한
+            <span class="nb"><button class="slot" type="button" data-a="지방" aria-label="셋째 빈칸"></button>을</span> 에너지로 쓴다.
+          </div>
+
+          <div class="chips-wrap">
+            <span class="chips-label">보기 낱말 (3개를 골라 넣어요)</span>
+            <div class="chips" id="chips"></div>
+          </div>
+
+          <div class="msg-box" id="mDrag" role="status" style="text-align: center;"></div>
+
+          <div class="row" id="basicDoneRow" hidden>
+            <button class="btn-go" id="goAdvFromBasic" type="button">심화 코스도 도전해 보기 →</button>
+          </div>
+        </div>
+
+        <!-- 2-B. 심화 코스: 직접 쓰기 -->
+        <div class="v" data-v="write" hidden>
+          <div class="v-head">
+            <span class="v-kicker">심화 코스 · 직접 쓰기</span>
+            <h2>낙타가 사막에서 잘 살아갈 수 있는 까닭을 1~2문장으로 요약하세요.</h2>
+          </div>
+
+          <div class="rules">
+            <span class="rule-pill"><b>키워드</b> 사막</span>
+            <span class="rule-pill"><b>조건</b> 몸의 특징 2가지 이상</span>
+            <button class="btn-sub" id="hint" type="button" aria-expanded="false" style="min-height: 36px; padding: 5px 13px; font-size: 13px;">💡 힌트 보기</button>
+          </div>
+
+          <p id="hintT" class="hint-card" hidden>
+            힌트: 어떤 특징(혹·긴 속눈썹·콧구멍·넓적한 발)이 사막에서 어떤 도움이 되나요?
+          </p>
+
+          <div class="editor-box">
+            <textarea id="t1" maxlength="200" aria-label="요약 글 쓰기" placeholder="예) 낙타는 ~라서 사막에서 잘 살아갈 수 있다."></textarea>
+            <span class="char-counter" id="cnt1">0 / 200자</span>
+          </div>
+
+          <div class="row">
+            <button class="btn-go" id="check" type="button">점검하기</button>
+          </div>
+
+          <ul class="checks" id="k1" hidden></ul>
+          <div class="msg-box" id="mWrite" role="status"></div>
+
+          <div class="row">
+            <button class="btn-go" id="toCmp" type="button" hidden>예시 답안과 비교하기 →</button>
+          </div>
+        </div>
+
+        <!-- 3-B. 심화 코스: 답안 비교 -->
+        <div class="v" data-v="cmp" hidden>
+          <div class="v-head">
+            <span class="v-kicker">심화 코스 · 답안 비교</span>
+            <h2>예시 답안을 보며 내 글과 비교해 보세요.</h2>
+            <p class="v-desc">키워드와 몸의 특징 2가지가 모두 들어갔는지 살펴보아요.</p>
+          </div>
+
+          <div class="mine-card">
+            <h3>내가 쓴 글</h3>
+            <p id="my1"></p>
+          </div>
+
+          <div class="ex-list">
+            <article class="ex-card">
+              <div class="ex-badge high">상</div>
+              <div>
+                <p>낙타는 혹에 지방을 저장하고 발이 넓적해 사막에서 잘 살아갈 수 있다.</p>
+                <small>키워드와 특징 2가지가 모두 담겼어요.</small>
+              </div>
+            </article>
+            <article class="ex-card">
+              <div class="ex-badge mid">중</div>
+              <div>
+                <p>낙타는 혹이 있어서 사막에서 잘 살아갈 수 있다.</p>
+                <small>특징이 1가지만 담겼어요.</small>
+              </div>
+            </article>
+            <article class="ex-card">
+              <div class="ex-badge low">하</div>
+              <div>
+                <p>낙타는 혹이 있고 발이 넓적하다.</p>
+                <small>‘사막’이 빠져 특징이 왜 도움이 되는지 알 수 없어요.</small>
+              </div>
+            </article>
+          </div>
+
+          <div class="row">
+            <button class="btn-go" id="toFix" type="button">내 글 고쳐 쓰기 →</button>
+          </div>
+        </div>
+
+        <!-- 4-B. 심화 코스: 고쳐 쓰기 -->
+        <div class="v" data-v="fix" hidden>
+          <div class="v-head">
+            <span class="v-kicker">심화 코스 · 고쳐 쓰기</span>
+            <h2>부족한 내용을 채워 다시 써 보세요.</h2>
+            <p class="v-desc">고쳐 쓰는 동안 아래 점검표와 낙타 그림 표시가 실시간으로 바뀌어요.</p>
+          </div>
+
+          <div class="mine-card">
+            <h3>처음 쓴 글</h3>
+            <p id="my2"></p>
+          </div>
+
+          <div class="editor-box">
+            <textarea id="t2" maxlength="200" aria-label="고쳐 쓰기" placeholder="처음 쓴 글을 바탕으로 빠진 내용을 채워 보세요."></textarea>
+            <span class="char-counter" id="cnt2">0 / 200자</span>
+          </div>
+
+          <ul class="checks" id="k2"></ul>
+          <div class="msg-box" id="mFix" role="status"></div>
+
+          <div class="row">
+            <button class="btn-go" id="done" type="button">완성하기 ✓</button>
+            <button class="btn-sub" id="force" type="button" hidden>이대로 마치기</button>
+          </div>
+        </div>
+
+        <!-- 5-B. 심화 코스: 완성 -->
+        <div class="v" data-v="end" hidden>
+          <div class="v-head">
+            <span class="v-kicker">활동 완료 🎉</span>
+            <h2>내 글을 멋지게 완성했어요!</h2>
+            <p class="v-desc">처음 쓴 글과 고쳐 쓴 글을 나란히 읽어 보세요.</p>
+          </div>
+
+          <div class="compare-grid">
+            <div class="mine-card">
+              <h3>처음 쓴 글</h3>
+              <p id="e1"></p>
+            </div>
+            <div class="mine-card final">
+              <h3>고쳐 쓴 글</h3>
+              <p id="e2"></p>
+            </div>
+          </div>
+
+          <ul class="checks" id="k3"></ul>
+        </div>
+
+        <div class="footer-tools">
+          <div class="row">
+            <button class="btn-sub" id="reset" type="button">↺ 처음부터 다시</button>
+            <button class="btn-sub" id="fill" type="button" hidden>✨ 시연용 예시 글 넣기</button>
+          </div>
+          <span class="footer-note">작성한 내용은 브라우저에 자동 저장돼요</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    {
+      const $ = (i) => document.getElementById(i);
+      const all = (q) => [...document.querySelectorAll(q)];
+      const STORAGE_KEY = "camel_writing_refined_v1";
+
+      /* ── 문항 데이터: 다른 지문에 쓸 때는 이 부분과 본문 HTML만 바꾸면 됩니다 ── */
+      const Q = {
+        answer: 3,
+        near: {
+          2: "혹에 무엇이 들어 있는지 알려 주는 문장이에요. 그것을 언제, 어떻게 쓰는지 찾아보세요.",
+          4: "혹이 작아지는 까닭을 이어서 설명한 문장이에요. 바로 앞부분을 다시 읽어 보세요."
+        },
+        chips: ["지방", "발", "먹이", "물", "혹"],
+        keyword: /사막/,
+        need: 2,
+        parts: [
+          /혹|지방/,
+          /눈썹/,
+          /콧구멍|콧속|(^|\s)코(가|를|로|는|도|에)/,
+          /(^|[\s,])발(이|은|을|로|도|과|에|바닥|\s)/
+        ],
+        wrong: /혹[^.]{0,8}물(을|이)?\s*(저장|들|담|있|넣)/,
+        model: "낙타는 혹에 지방을 저장하고 발이 넓적해 사막에서 잘 살아갈 수 있다.",
+        s1: "낙타는 혹에 지방을 저장해서 사막에서 잘 살아갈 수 있다.",
+        s2: "낙타는 혹에 지방을 저장하고, 넓적한 발이 모래에 깊이 빠지지 않아서 사막에서 잘 살아갈 수 있다."
+      };
+
+      /* 규칙 점검: 정해 둔 낱말과 문장 수만 확인합니다 (AI 사용 없음) */
+      const check = (t) => {
+        t = t.trim();
+        const hit = Q.parts.map((r) => r.test(t));
+        const n = hit.filter(Boolean).length;
+        const s = t.split(/[.!?\n]+/).filter((x) => x.trim()).length;
+        return {
+          hit,
+          n,
+          key: Q.keyword.test(t),
+          cnt: s > 0 && s < 3,
+          ok: t.length >= 10 && /[다요죠까음임함야어][.!?\s]*$/.test(t),
+          wrong: Q.wrong.test(t)
+        };
+      };
+
+      const pass = (r) => r.key && r.n >= Q.need && r.cnt && r.ok && !r.wrong;
+      const same = (a, b) => a.replace(/[\s.,]/g, "") === b.replace(/[\s.,]/g, "");
+
+      const advice = (r) =>
+        !r.ok
+          ? "문장을 끝까지 써 보세요. ‘~다.’처럼 끝맺으면 좋아요."
+          : r.wrong
+            ? "혹에 무엇이 들어 있는지 지문에서 다시 확인해 보세요."
+            : !r.key
+              ? "키워드 ‘사막’이 빠졌어요. 특징이 어디에서 도움이 되는지 넣어 보세요."
+              : r.n === 0
+                ? "낙타 몸의 특징이 아직 없어요. 지문에서 두 가지를 찾아 넣어 보세요."
+                : r.n < Q.need
+                  ? "특징이 1가지만 있어요. 지문에서 한 가지 더 찾아 넣어 보세요."
+                  : !r.cnt
+                    ? "문장이 너무 많아요. 1~2문장으로 줄여 보세요."
+                    : "키워드와 조건을 모두 잘 넣었어요!";
+
+      const drawChecks = (el, r) => {
+        el.innerHTML = [
+          [r.key, "키워드 ‘사막’ 넣기"],
+          [r.n >= Q.need, `낙타 몸의 특징 2가지 이상 넣기 (지금 ${r.n}가지)`],
+          [r.cnt, "1~2문장으로 간결하게 쓰기"]
+        ]
+          .map(
+            ([y, t]) =>
+              `<li class="${y ? "y" : ""}" aria-label="${t}: ${y ? "했어요" : "아직이에요"}">${t}</li>`
+          )
+          .join("");
+      };
+
+      const light = (h) => h.forEach((y, i) => $("p" + i).classList.toggle("on", !!y));
+      const say = (id, t, c = "") => {
+        const el = $(id);
+        el.textContent = t;
+        el.className = "msg-box " + (t ? c : "");
+      };
+
+      const F = {
+        basic: [
+          ["find", "근거 찾기"],
+          ["drag", "문장 완성"]
+        ],
+        adv: [
+          ["find", "근거 찾기"],
+          ["write", "직접 쓰기"],
+          ["cmp", "답안 비교"],
+          ["fix", "고쳐 쓰기"],
+          ["end", "완성"]
+        ]
+      };
+
+      const fresh = () => ({
+        course: "basic",
+        v: "find",
+        found: false,
+        max: { basic: 0, adv: 0 },
+        put: [],
+        t1: "",
+        t2: "",
+        chk: false,
+        force: false
+      });
+
+      let S = fresh();
+      let sel = null;
+
+      const save = () => {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(S));
+        } catch (e) {}
+      };
+
+      const load = () => {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            S = Object.assign(fresh(), parsed);
+            S.max = Object.assign({ basic: 0, adv: 0 }, parsed.max || {});
+            S.put = Array.isArray(parsed.put) ? parsed.put : [];
+          }
+        } catch (e) {}
+      };
+
+      const idx = () => F[S.course].findIndex((x) => x[0] === S.v);
+      const go = (v) => {
+        S.v = v;
+        S.max[S.course] = Math.max(S.max[S.course], idx());
+        save();
+        render();
+      };
+
+      const S_ = all(".s");
+      const slots = all(".slot");
+
+      function updateCounters() {
+        $("cnt1").textContent = `${$("t1").value.length} / 200자`;
+        $("cnt2").textContent = `${$("t2").value.length} / 200자`;
+      }
+
+      function render() {
+        const isAdv = S.course === "adv";
+        $("app").classList.toggle("adv", isAdv);
+        $("topbar").classList.toggle("adv", isAdv);
+        $("cBasic").setAttribute("aria-pressed", !isAdv);
+        $("cAdv").setAttribute("aria-pressed", isAdv);
+
+        const curIdx = idx();
+        $("steps").innerHTML = F[S.course]
+          .map(([k, t], i) => {
+            const isCur = k === S.v;
+            const passed = i < curIdx || (S.v === "drag" && S.put.filter(Boolean).length === 3 && i === curIdx);
+            return `<li><button type="button" data-k="${k}" class="${passed ? "passed" : ""}" ${isCur ? 'aria-current="step"' : ""} ${i > S.max[S.course] ? "disabled" : ""}><span class="num">${passed && !isCur ? "✓" : i + 1}</span><span>${t}</span></button></li>`;
+          })
+          .join("");
+
+        all(".v").forEach((e) => (e.hidden = e.dataset.v !== S.v));
+
+        const picking = S.v === "find" && !S.found;
+        $("text").classList.toggle("pick", picking);
+        $("pickHelper").hidden = !picking;
+
+        S_.forEach((e, i) => {
+          e.classList.toggle("ok", S.found && i === Q.answer);
+          if (picking) {
+            e.tabIndex = 0;
+            e.setAttribute("role", "button");
+          } else {
+            e.removeAttribute("tabindex");
+            e.removeAttribute("role");
+          }
+        });
+
+        $("toWrite").disabled = !S.found;
+        if (S.found) say("mFind", "✓ 맞아요! 혹이 하는 일이 잘 드러난 문장이에요.", "g");
+        else say("mFind", "");
+
+        slots.forEach((e, i) => {
+          e.textContent = S.put[i] || "";
+          e.classList.toggle("full", !!S.put[i]);
+        });
+
+        all(".chip").forEach((c) => {
+          c.classList.toggle("used", S.put.includes(c.textContent));
+          c.setAttribute("aria-pressed", c === sel);
+        });
+
+        const basicDone = S.put.filter(Boolean).length === 3;
+        $("basicDoneRow").hidden = !basicDone;
+        if (basicDone) {
+          say("mDrag", "🎉 정답이에요! 완성한 문장을 소리 내어 읽어 보세요.", "g");
+        } else {
+          say("mDrag", "");
+        }
+
+        if ($("t1").value !== S.t1) $("t1").value = S.t1;
+        if ($("t2").value !== S.t2) $("t2").value = S.t2;
+        updateCounters();
+
+        $("k1").hidden = $("toCmp").hidden = true;
+        say("mWrite", "");
+        if (S.chk) showCheck();
+
+        for (const i of ["my1", "my2", "e1"]) $(i).textContent = S.t1;
+        $("e2").textContent = S.t2;
+
+        const r2 = check(S.t2);
+        drawChecks($("k2"), r2);
+        drawChecks($("k3"), r2);
+        $("force").hidden = !S.force;
+        say("mFix", "");
+
+        light(
+          S.v === "fix" || S.v === "end"
+            ? r2.hit
+            : (S.v === "write" || S.v === "cmp") && S.chk
+              ? check(S.t1).hit
+              : [0, 0, 0, 0]
+        );
+
+        $("fill").hidden = !(S.v === "write" || S.v === "fix");
+      }
+
+      function showCheck() {
+        const r = check(S.t1);
+        say("mWrite", (pass(r) ? "✓ " : "") + advice(r), pass(r) ? "g" : "b");
+        if (!r.ok) return;
+        drawChecks($("k1"), r);
+        $("k1").hidden = $("toCmp").hidden = false;
+        light(r.hit);
+      }
+
+      const course = (c) => {
+        S.course = c;
+        const last = F[c][Math.max(S.max[c], S.found ? 1 : 0)][0];
+        go(last);
+      };
+
+      $("cBasic").onclick = () => course("basic");
+      $("cAdv").onclick = () => course("adv");
+      $("goAdvFromBasic").onclick = () => course("adv");
+
+      $("steps").onclick = (e) => {
+        const b = e.target.closest("button");
+        if (b && !b.disabled) go(b.dataset.k);
+      };
+
+      const pick = (e) => {
+        const s = e.target.closest(".s");
+        if (!s || S.found || S.v !== "find") return;
+        const i = S_.indexOf(s);
+        if (i === Q.answer) {
+          S.found = true;
+          S_.forEach((x) => x.classList.remove("no"));
+          save();
+          render();
+        } else {
+          S_.forEach((x) => x.classList.toggle("no", x === s));
+          say("mFind", Q.near[i] || "혹이 하는 일을 설명한 문장인지 다시 살펴보세요.", "b");
+        }
+      };
+
+      $("text").onclick = pick;
+      $("text").onkeydown = (e) => {
+        if ((e.key === "Enter" || e.key === " ") && e.target.closest(".s")) {
+          e.preventDefault();
+          pick(e);
+        }
+      };
+
+      $("toWrite").onclick = () => go(S.course === "basic" ? "drag" : "write");
+
+      /* 드래그: 마우스·터치 공통. 눌러서 고른 뒤 빈칸을 눌러도 됩니다 */
+      $("chips").innerHTML = Q.chips.map((t) => `<button type="button" class="chip">${t}</button>`).join("");
+
+      const drop = (chip, slot) => {
+        const i = slots.indexOf(slot);
+        sel = null;
+        if (S.put[i]) return render();
+        if (slot.dataset.a === chip.textContent) {
+          S.put[i] = chip.textContent;
+          save();
+          render();
+        } else {
+          render();
+          chip.classList.add("shake");
+          setTimeout(() => chip.classList.remove("shake"), 380);
+          say("mDrag", "다시 생각해 보세요. 지문에서 밑줄 친 문장을 읽어 볼까요?", "b");
+        }
+      };
+
+      all(".chip").forEach((c) => {
+        let x0, y0, on = false, moved = false;
+        const at = (e) => {
+          const el = document.elementFromPoint(e.clientX, e.clientY);
+          return el && el.closest(".slot");
+        };
+        const end = () => {
+          on = false;
+          c.classList.remove("drag");
+          c.style.transform = "";
+          slots.forEach((s) => s.classList.remove("over"));
+        };
+        c.onpointerdown = (e) => {
+          if (e.button) return;
+          on = true;
+          moved = false;
+          x0 = e.clientX;
+          y0 = e.clientY;
+          c.setPointerCapture(e.pointerId);
+        };
+        c.onpointermove = (e) => {
+          if (!on) return;
+          const dx = e.clientX - x0;
+          const dy = e.clientY - y0;
+          if (!moved && Math.hypot(dx, dy) < 6) return;
+          moved = true;
+          c.classList.add("drag");
+          c.style.transform = `translate(${dx}px,${dy}px)`;
+          const s = at(e);
+          slots.forEach((k) => k.classList.toggle("over", k === s && !k.classList.contains("full")));
+        };
+        c.onpointerup = (e) => {
+          if (!on) return;
+          const s = moved && at(e);
+          end();
+          if (s) drop(c, s);
+        };
+        c.onpointercancel = end;
+        c.onclick = () => {
+          if (moved) {
+            moved = false;
+            return;
+          }
+          sel = sel === c ? null : c;
+          render();
+        };
+      });
+
+      slots.forEach((s) => {
+        s.onclick = () => {
+          if (sel) drop(sel, s);
+        };
+      });
+
+      $("hint").onclick = () => {
+        const h = $("hintT").hidden;
+        $("hintT").hidden = !h;
+        $("hint").textContent = h ? "💡 힌트 닫기" : "💡 힌트 보기";
+        $("hint").setAttribute("aria-expanded", h);
+      };
+
+      $("t1").oninput = (e) => {
+        S.t1 = e.target.value;
+        updateCounters();
+        if (S.chk) {
+          S.chk = false;
+          $("k1").hidden = $("toCmp").hidden = true;
+          say("mWrite", "");
+          light([0, 0, 0, 0]);
+        }
+        save();
+      };
+
+      $("check").onclick = () => {
+        S.chk = true;
+        save();
+        render();
+      };
+
+      $("toCmp").onclick = () => go("cmp");
+
+      $("toFix").onclick = () => {
+        if (!S.t2) S.t2 = S.t1;
+        save();
+        go("fix");
+        $("t2").focus();
+      };
+
+      $("t2").oninput = (e) => {
+        S.t2 = e.target.value;
+        updateCounters();
+        const r = check(S.t2);
+        drawChecks($("k2"), r);
+        light(r.hit);
+        say("mFix", "");
+        save();
+      };
+
+      $("done").onclick = () => {
+        const r = check(S.t2);
+        if (same(S.t2, Q.model)) {
+          return say("mFix", "예시 답안과 똑같아요. 내 말로 조금 바꾸어 써 보세요.", "b");
+        }
+        if (pass(r)) return go("end");
+        if (r.ok) {
+          S.force = true;
+          $("force").hidden = false;
+          save();
+        }
+        say("mFix", advice(r), "b");
+      };
+
+      $("force").onclick = () => go("end");
+
+      $("fill").onclick = () => {
+        if (S.v === "write") {
+          S.t1 = Q.s1;
+          S.chk = false;
+        } else {
+          S.t2 = Q.s2;
+        }
+        save();
+        render();
+      };
+
+      $("reset").onclick = () => {
+        const c = S.course;
+        S = fresh();
+        S.course = c;
+        sel = null;
+        S_.forEach((x) => x.classList.remove("no"));
+        save();
+        render();
+      };
+
+      load();
+      render();
+    }
+  </script>
+</body>
+</html>
